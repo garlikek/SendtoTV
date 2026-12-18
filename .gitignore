@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+desktop/build/
+desktop/SendtoTV.app/
+*.icns
+
+# Local/dev files
+.devtest/
+.env
+.env.*
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Test / coverage output
+coverage/
+.nyc_output/

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090b0e" />
+    <title>SendtoTV</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311151b'/%3E%3Cpath d='M14 22h30a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6Z' fill='none' stroke='%23ff6b3d' stroke-width='4'/%3E%3Cpath d='M22 48h20' stroke='%23ff6b3d' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M17 33a10 10 0 0 1 10-5' fill='none' stroke='%23ffc857' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='34' r='2.5' fill='%23ffc857'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
+              <rect x="6" y="13" width="46" height="32" rx="8" fill="#171d26" stroke="#ff6b3d" stroke-width="3.5" />
+              <path d="M20 52h20" stroke="#ff6b3d" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M16 34a12 12 0 0 1 12-9" stroke="#ffc857" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M16 27a7 7 0 0 1 6-4.5" stroke="#ffc857" stroke-width="3.5" stroke-linecap="round" opacity=".65" />
+              <circle cx="16" cy="37" r="2.6" fill="#ffc857" />
+            </svg>
+          </span>
+          <div>
+            <div class="brand-name">Sendto<span>TV</span></div>
+            <div class="brand-sub">local cast studio</div>
+          </div>
+        </div>
+
+        <nav class="side-nav" aria-label="Main">
+          <button class="nav-item active" data-nav="library" id="nav-library">
+            <span class="nav-icon" data-icon="film"></span> Library
+          </button>
+          <button class="nav-item" data-nav="devices" id="nav-devices">
+            <span class="nav-icon" data-icon="tv"></span> Devices
+            <span class="nav-badge" id="nav-device-count">0</span>
+          </button>
+          <button class="nav-item" data-nav="settings" id="nav-settings">
+            <span class="nav-icon" data-icon="sliders"></span> Settings
+          </button>
+        </nav>
+
+        <div class="side-device" id="side-device" role="button" tabindex="0" title="Change TV">
+          <div class="side-device-label"><span class="status-dot" id="side-device-dot"></span> Target TV</div>
+          <div class="side-device-name" id="side-device-name">Looking for TVs…</div>
+          <div class="side-device-meta" id="side-device-meta">Scanning your network</div>
+        </div>
+
+        <div class="side-foot">
+          <div class="side-foot-line"><span class="mini-dot good"></span> Media stays on this Mac</div>
+          <div class="side-foot-line" id="side-foot-server">LAN: checking…</div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark small" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="30" height="30" fill="none">
+                <rect x="6" y="13" width="46" height="32" rx="8" fill="#171d26" stroke="#ff6b3d" stroke-width="3.5" />
+                <path d="M20 52h20" stroke="#ff6b3d" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M16 34a12 12 0 0 1 12-9" stroke="#ffc857" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="16" cy="37" r="2.6" fill="#ffc857" />
+              </svg>
+            </span>
+            Sendto<span>TV</span>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" data-icon="search"></span>
+            <input id="search-input" type="search" placeholder="Search library…" autocomplete="off" spellcheck="false" />
+            <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden data-icon="close"></button>
+          </label>
+          <div class="top-actions">
+            <button class="btn btn-ghost" id="open-file-btn" type="button" title="Open a video from anywhere on your Mac — opens a Finder window (⌘O)" aria-label="Open a video from anywhere on your Mac">
+              <span data-icon="film"></span><span class="hide-xs">Open file…</span>
+            </button>
+            <button class="btn btn-ghost" id="rescan-library" type="button" title="Rescan media folders">
+              <span data-icon="refresh"></span><span class="hide-sm">Rescan</span>
+            </button>
+            <button class="device-pill" id="device-pill" type="button" title="Choose TV">
+              <span data-icon="cast"></span>
+              <span class="device-pill-text" id="device-pill-text">Choose TV</span>
+              <span class="device-pill-chevron" data-icon="chevron"></span>
+            </button>
+          </div>
+        </header>
+
+        <section class="hero" id="hero" aria-live="polite">
+          <div class="hero-loading" id="hero-loading">
+            <div class="skeleton skeleton-thumb"></div>
+            <div class="skeleton-lines">
+              <div class="skeleton line w40"></div>
+              <div class="skeleton line w70 tall"></div>
+              <div class="skeleton line w55"></div>
+              <div class="skeleton line w30"></div>
+            </div>
+          </div>
+          <div class="hero-empty" id="hero-empty" hidden>
+            <div class="hero-empty-art" data-icon="film"></div>
+            <div>
+              <h2>No video selected</h2>
+              <p>Your downloaded videos will show up here. Add a folder in Settings, or open any video on your Mac with Finder.</p>
+              <div class="hero-empty-actions">
+                <button class="btn btn-primary" id="empty-add-folder" type="button"><span data-icon="folder"></span> Add media folder</button>
+                <button class="btn btn-secondary" id="empty-open-file" type="button"><span data-icon="film"></span> Open file…</button>
+              </div>
+            </div>
+          </div>
+          <div class="hero-content" id="hero-content" hidden>
+            <div class="hero-thumb" id="hero-thumb">
+              <div class="thumb-fallback" data-icon="film"></div>
+              <img id="hero-img" alt="" />
+              <span class="hero-duration" id="hero-duration"></span>
+              <span class="hero-selected-chip">Selected</span>
+            </div>
+            <div class="hero-body">
+              <div class="hero-topline">
+                <span class="eyebrow" id="hero-eyebrow">Ready to cast</span>
+                <span class="filepath" id="hero-path" title=""></span>
+              </div>
+              <h1 class="hero-title" id="hero-title">—</h1>
+              <div class="meta-row" id="hero-meta"></div>
+
+              <div class="hero-controls">
+                <label class="field" id="audio-field">
+                  <span class="field-label">Audio track</span>
+                  <select id="audio-select" class="select"></select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Subtitles</span>
+                  <select id="subtitle-select" class="select"></select>
+                </label>
+                <div class="field" id="submode-field" hidden>
+                  <span class="field-label">Subtitle style</span>
+                  <div class="segmented" id="submode-seg" role="group" aria-label="Subtitle style">
+                    <button type="button" data-mode="soft" id="submode-soft">Soft</button>
+                    <button type="button" data-mode="burn" id="submode-burn">Burn in</button>
+                  </div>
+                </div>
+              </div>
+              <p class="hint" id="subtitle-hint" hidden></p>
+
+              <div class="plan-box" id="plan-box">
+                <div class="plan-head">
+                  <span class="plan-badge" id="plan-badge">Direct</span>
+                  <span class="plan-summary" id="plan-summary"></span>
+                </div>
+                <div class="plan-reasons" id="plan-reasons"></div>
+              </div>
+
+              <div class="hero-actions">
+                <button class="btn btn-primary btn-cast" id="cast-btn" type="button">
+                  <span data-icon="cast"></span>
+                  <span id="cast-btn-label">Cast</span>
+                </button>
+                <span class="cast-note" id="cast-note"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="library-head">
+          <div>
+            <h2>Your videos</h2>
+            <p id="library-subtitle">Recently added first</p>
+          </div>
+          <span class="count-pill" id="library-count">0 videos</span>
+        </div>
+        <div class="grid" id="video-grid" aria-live="polite"></div>
+        <div class="empty" id="library-empty" hidden>
+          <div class="empty-icon" data-icon="folder"></div>
+          <h3 id="library-empty-title">No videos found</h3>
+          <p id="library-empty-text">Add a folder with your downloaded .mp4 or .mkv files in Settings, or use Open file… to browse anywhere on this Mac.</p>
+          <div class="empty-actions">
+            <button class="btn btn-primary" id="library-empty-btn" type="button"><span data-icon="sliders"></span> Open settings</button>
+            <button class="btn btn-secondary" id="library-empty-browse" type="button"><span data-icon="film"></span> Open file…</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Now playing bar -->
+    <section class="player-bar" id="player-bar" hidden aria-label="Now playing">
+      <div class="pb-progress"><div class="pb-progress-fill" id="pb-progress-fill"></div></div>
+      <div class="pb-media">
+        <div class="pb-thumb">
+          <div class="thumb-fallback small" data-icon="film"></div>
+          <img id="pb-img" alt="" />
+        </div>
+        <div class="pb-meta">
+          <div class="pb-title" id="pb-title">—</div>
+          <div class="pb-sub"><span id="pb-device">—</span><span class="dot-sep">·</span><span id="pb-status">Preparing…</span></div>
+        </div>
+      </div>
+      <div class="pb-center">
+        <div class="pb-buttons">
+          <button class="icon-btn" id="pb-back30" type="button" title="Back 30 seconds" aria-label="Back 30 seconds"><span data-icon="back30"></span></button>
+          <button class="icon-btn" id="pb-back10" type="button" title="Back 10 seconds" aria-label="Back 10 seconds"><span data-icon="back10"></span></button>
+          <button class="play-btn" id="pb-toggle" type="button" title="Play / Pause" aria-label="Play or pause"><span id="pb-toggle-icon" data-icon="play"></span></button>
+          <button class="icon-btn" id="pb-fwd10" type="button" title="Forward 10 seconds" aria-label="Forward 10 seconds"><span data-icon="fwd10"></span></button>
+          <button class="icon-btn" id="pb-fwd30" type="button" title="Forward 30 seconds" aria-label="Forward 30 seconds"><span data-icon="fwd30"></span></button>
+        </div>
+        <div class="pb-seek">
+          <span class="time" id="pb-current">0:00</span>
+          <div class="seek-wrap">
+            <div class="seek-ready" id="pb-ready"></div>
+            <input type="range" id="pb-seek" min="0" max="100" step="0.1" value="0" aria-label="Seek" />
+          </div>
+          <span class="time" id="pb-duration">0:00</span>
+        </div>
+      </div>
+      <div class="pb-right">
+        <button class="icon-btn cc-btn" id="pb-cc" type="button" title="Toggle subtitles" aria-label="Toggle subtitles" hidden><span data-icon="cc"></span></button>
+        <div class="pb-volume">
+          <button class="icon-btn" id="pb-mute" type="button" title="Mute" aria-label="Mute"><span id="pb-mute-icon" data-icon="volume"></span></button>
+          <input type="range" id="pb-volume" min="0" max="1" step="0.01" value="0.5" aria-label="TV volume" />
+        </div>
+        <button class="icon-btn stop-btn" id="pb-stop" type="button" title="Stop casting" aria-label="Stop casting"><span data-icon="stop"></span></button>
+      </div>
+    </section>
+
+    <!-- Device modal -->
+    <div class="modal-backdrop" id="device-modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="device-modal-title">
+        <div class="modal-head">
+          <div>
+            <h2 id="device-modal-title">Choose your TV</h2>
+            <p class="modal-sub" id="device-modal-sub">Chromecast / Android TV devices on your Wi-Fi</p>
+          </div>
+          <button class="icon-btn modal-close" type="button" data-close="device-modal" aria-label="Close"><span data-icon="close"></span></button>
+        </div>
+        <div class="scan-row">
+          <div class="scan-status" id="scan-status"><span class="scan-spinner" id="scan-spinner"></span><span id="scan-status-text">Scanning network…</span></div>
+          <button class="btn btn-ghost btn-sm" id="device-rescan" type="button"><span data-icon="refresh"></span> Scan again</button>
+        </div>
+        <div class="device-list" id="device-list"></div>
+        <div class="manual-add">
+          <div class="field-label">TV not showing up? Add it by IP address</div>
+          <div class="manual-row">
+            <input class="input" id="manual-ip" type="text" placeholder="192.168.0.50" inputmode="decimal" autocomplete="off" />
+            <input class="input input-name" id="manual-name" type="text" placeholder="Name (optional)" autocomplete="off" />
+            <button class="btn btn-secondary" id="manual-add-btn" type="button"><span data-icon="plus"></span> Add</button>
+          </div>
+          <p class="hint">Find the IP in your router's device list. The TV must be on and on the same Wi-Fi as this Mac. Casting uses port 8009.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings modal -->
+    <div class="modal-backdrop" id="settings-modal" hidden>
+      <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+        <div class="modal-head">
+          <div>
+            <h2 id="settings-modal-title">Settings</h2>
+            <p class="modal-sub">Folders, conversion and receiver compatibility</p>
+          </div>
+          <button class="icon-btn modal-close" type="button" data-close="settings-modal" aria-label="Close"><span data-icon="close"></span></button>
+        </div>
+
+        <div class="settings-section">
+          <div class="section-title">Media folders</div>
+          <div class="folder-list" id="folder-list"></div>
+          <div class="manual-row">
+            <input class="input" id="new-folder-input" type="text" placeholder="/Users/you/Downloads or ~/Movies" autocomplete="off" spellcheck="false" />
+            <button class="btn btn-secondary" id="pick-folder-btn" type="button"><span data-icon="folder"></span> Choose…</button>
+            <button class="btn btn-secondary" id="add-folder-btn" type="button"><span data-icon="plus"></span> Add</button>
+          </div>
+          <p class="hint">Folders are scanned recursively for video files. Subtitles next to a video with the same name (.srt, .vtt, .ass) are picked up automatically.</p>
+        </div>
+
+        <div class="settings-section">
+          <div class="section-title">Playback compatibility</div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">Force stereo sound</div>
+              <div class="setting-desc">Downmixes 5.1, AC-3, DTS and other surround audio to AAC stereo. Leave on to fix “plays but no sound” on older TVs.</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="setting-stereo" checked /><span class="switch-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">Maximum video resolution</div>
+              <div class="setting-desc">Higher-resolution files are scaled down when transcoding. 1080p is the safest for older Android TV receivers.</div>
+            </div>
+            <select class="select narrow" id="setting-maxheight">
+              <option value="720">720p</option>
+              <option value="1080">1080p</option>
+              <option value="1440">1440p</option>
+              <option value="2160">2160p (4K)</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">Transcode encoder</div>
+              <div class="setting-desc">Software x264 is the most compatible. VideoToolbox is faster on Apple Silicon but can produce streams old receivers reject.</div>
+            </div>
+            <select class="select narrow" id="setting-encoder">
+              <option value="libx264">x264 (compatible)</option>
+              <option value="h264_videotoolbox">VideoToolbox (fast)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-section server-facts">
+          <div class="section-title">This server</div>
+          <div class="fact-grid" id="server-facts"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" data-close="settings-modal">Cancel</button>
+          <button class="btn btn-primary" id="save-settings-btn" type="button"><span data-icon="check"></span> Save changes</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="assertive"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
